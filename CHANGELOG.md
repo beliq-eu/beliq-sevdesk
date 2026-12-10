@@ -5,7 +5,7 @@ breaking change; the rest of its changes are in the git history between the
 version tags (https://github.com/beliq-eu/beliq-sevdesk/tags). 0.1.0 is on npm
 without a tag. Dates are the npm publish date, in UTC.
 
-## 0.7.0
+## 0.7.0 - 2026-12-11
 
 - Breaking: the worker needs Node.js 24 or later (`engines.node` `>=24`). Before,
   it declared `>=22`. Node 22 reaches end of life on 2027-04-30. CI tests Node 24
