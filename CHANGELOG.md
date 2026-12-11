@@ -5,6 +5,17 @@ breaking change; the rest of its changes are in the git history between the
 version tags (https://github.com/beliq-eu/beliq-sevdesk/tags). 0.1.0 is on npm
 without a tag. Dates are the npm publish date, in UTC.
 
+## 0.7.0 - 2026-12-11
+
+- Breaking: the worker needs Node.js 24 or later (`engines.node` `>=24`). Before,
+  it declared `>=22`. Node 22 reaches end of life on 2027-04-30. CI tests Node 24
+  and Node 26.
+- The container image runs Node 26.14.0. Before, it ran Node 26.13.1.
+- The container image installs Debian's fixed builds of glibc (CVE-2026-136270),
+  util-linux (CVE-2026-53613), zlib (CVE-2026-85091), zstd (CVE-2026-124851) and
+  PAM (CVE-2025-6020). Before, it carried the builds of its `node:26-bookworm-slim`
+  base. Nothing changes in how the image is run.
+
 ## 0.6.0 - 2026-11-24
 
 - Breaking: the worker needs Node.js 22 or later (`engines.node` `>=22`). Before,

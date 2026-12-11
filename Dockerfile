@@ -37,8 +37,21 @@ FROM node:26-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c
 # in 5.36.0-7+deb12u4.
 # libpcre2-8-0 (CVE-2026-103111): fixed in 10.42-1+deb12u2.
 # The worker runs neither: ENTRYPOINT is node, and its regexes run in V8.
+# libc6, libc-bin (CVE-2026-136270): fixed in 2.36-9+deb12u15. Reachable on a host that does
+# not set no-new-privileges: a process running as beliq can start su or passwd with
+# OUTPUT_CHARSET set.
+# util-linux, mount, libmount1, libblkid1, libuuid1, libsmartcols1, bsdutils,
+# util-linux-extra (CVE-2026-53613): fixed in 2.38.1-5+deb12u4. Not reachable: /etc/fstab
+# has no user entry, so the setuid mount lets no user mount anything.
+# zlib1g (CVE-2026-85091): fixed in 1:1.2.13.dfsg-1+deb12u1. libzstd1 (CVE-2026-124851):
+# fixed in 1.5.4+dfsg2-5+deb12u1. libpam0g, libpam-modules, libpam-modules-bin,
+# libpam-runtime (CVE-2025-6020): fixed in 1.5.2-6+deb12u3. The worker runs none of
+# them: node links none.
 RUN apt-get update \
   && apt-get install -y --no-install-recommends --only-upgrade perl-base libpcre2-8-0 \
+      libc6 libc-bin util-linux mount libmount1 libblkid1 libuuid1 libsmartcols1 \
+      bsdutils util-linux-extra zlib1g libzstd1 libpam0g libpam-modules \
+      libpam-modules-bin libpam-runtime \
   && apt-get clean \
   && rm -rf /var/lib/apt/lists/* \
   && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx \
