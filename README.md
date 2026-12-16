@@ -2,8 +2,8 @@
 
 A small, self-hostable worker that polls [sevDesk](https://sevdesk.de) for your
 e-invoices, validates each one with the [beliq](https://beliq.eu) API, and
-converts it to the formats a counterparty needs. Each verdict carries the check
-depth the API states for it; [How verification works](https://docs.beliq.eu/compliance/how-verification-works/)
+converts it to the formats a counterparty needs. The worker logs the check depth
+the API states for a verdict, or that none was stated; [How verification works](https://docs.beliq.eu/compliance/how-verification-works/)
 explains each depth.
 
 sevDesk's API hands out an e-invoice as one XML document. On the account this
