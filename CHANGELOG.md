@@ -5,6 +5,15 @@ breaking change; the rest of its changes are in the git history between the
 version tags (https://github.com/beliq-eu/beliq-sevdesk/tags). 0.1.0 is on npm
 without a tag. Dates are the npm publish date, in UTC.
 
+## 0.7.1 - 2026-12-17
+
+- The README says the worker logs the check depth the API states for a verdict,
+  or that none was stated. Before, it said that each verdict carries a check
+  depth, and the API leaves it out of some. The worker's code is unchanged.
+- The container image runs Node 26.15.0. Before, the `0.7.0` image ran Node
+  26.14.0. `latest` and `0.7` have run 26.15.0 since 2026-12-14, when they were
+  rebuilt on the newer `node:26-bookworm-slim` base.
+
 ## 0.7.0 - 2026-12-11
 
 - Breaking: the worker needs Node.js 24 or later (`engines.node` `>=24`). Before,
