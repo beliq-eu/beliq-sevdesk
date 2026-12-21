@@ -58,6 +58,13 @@
       ],
       "matchCurrentVersion": "<1.0.0",
       "automerge": false
+    },
+    {
+      "description": "eslint-plugin-security takes a branch of its own. eslint.config.mjs puts every one of its rules at `error` and `npm run lint` allows no warning, so a release that adds or widens a rule can fail lint. In the shared patch or minor group it would hold every other update back with it. Its patches and minors still merge by themselves once CI passes.",
+      "matchPackageNames": [
+        "eslint-plugin-security"
+      ],
+      "groupName": "eslint-plugin-security"
     }
   ]
 }
