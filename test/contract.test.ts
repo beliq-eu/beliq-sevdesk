@@ -37,6 +37,7 @@ beforeEach(async () => {
       res.writeHead(status, { 'content-type': contentType })
       res.end(JSON.stringify(body))
     }
+    // eslint-disable-next-line security/detect-possible-timing-attacks -- a fake server in a test comparing a fixture token; its timing reveals nothing.
     if (req.headers.authorization !== TOKEN) return answer('wrong-token')
     if (url.pathname === '/api/v1/Invoice') return answer('list-open')
     const getXml = /^\/api\/v1\/Invoice\/(\d+)\/getXml$/.exec(url.pathname)
