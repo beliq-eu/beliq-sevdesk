@@ -22,7 +22,8 @@ export default tseslint.config(
       // It flags every file read or write whose path is not a literal. In `src/` every path
       // comes from the configuration of the person running the worker: its state file and its
       // output directory. A file name built from an invoice number is cut to `[A-Za-z0-9._-]`
-      // first, so it holds no slash. Tests, scripts and examples run on a developer's machine.
+      // first, so it holds no slash. Tests, scripts and examples set their own paths
+      // or take them from the person or workflow that runs them.
       'security/detect-non-literal-fs-filename': 'off',
     },
   },
