@@ -123,6 +123,8 @@ jobs:
 
   guard:
     uses: beliq-eu/.github/.github/workflows/guard.yml@33f95405d38befffbc219e5ff7987228f69c652b # main
+    with:
+      source-paths: src/ scripts/
 
   # Branch protection requires this one check instead of each leg of the `test` matrix, so
   # adding or dropping a version needs no change there. It passes only when every leg passed.
