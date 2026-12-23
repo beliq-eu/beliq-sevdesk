@@ -78,10 +78,13 @@ The worker validates the document sevDesk produced. beliq validates each
 converted file too, before it returns it: one that fails comes back as
 `CONVERSION_OUTPUT_INVALID`, the log line `convert.refused` names it, and no
 file is written. For a `facturx` or `zugferd` target at profile `en16931` that
-check is the one for plain EN 16931 CII. beliq does not compare the converted
-file with the source field by field, so a field the engine lost without
-recording it is not in the logged count. [The convert reference](https://docs.beliq.eu/api-reference/convert/)
-has the detail.
+check is the one for plain EN 16931 CII. A conversion between CII and UBL is
+also compared with the source business term by business term: one that would
+lose or add a term comes back as `CONVERSION_LOSSY_FAILCLOSED`, the log line
+`convert.refused` names it, and no file is written. The comparison does not see
+everything, so a field the engine lost without recording it is not in the logged
+count. [The convert reference](https://docs.beliq.eu/api-reference/convert/)
+says what it compares and what it does not.
 
 Each invoice stands alone. One that fails for a reason that can pass (sevDesk or
 beliq unreachable, a spent quota, a wrong key, a full disk) is tried again on the
